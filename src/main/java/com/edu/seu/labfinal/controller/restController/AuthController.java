@@ -19,23 +19,29 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
     @Autowired
     private UserRepository repository;
+    @Autowired
     private JwtService service;
 
-    @PostMapping("/users")
+    @PostMapping("/signup")
     public ResponseEntity<?> signup(@RequestBody User user) {
         IO.println(user);
         return ResponseEntity.status(HttpStatus.CREATED).body(repository.save(user));
     }
 
-    @PostMapping("/login")
+    @PostMapping("/signin")
     public ResponseEntity<?> login(@RequestBody LoginRequest loginRequest, HttpServletResponse response) {
         User user = repository.findByNameAndPassword(loginRequest.username(), loginRequest.password()).orElseThrow(() -> new IllegalArgumentException("User not found"));
            String accessToken= service.getAccessToken(user);
         if (user != null) {
             Cookie cookie=new Cookie("JWT",accessToken);
+            cookie.setPath("/");
+            cookie.setHttpOnly(true);
             response.addCookie(cookie);
+
         }
         assert user != null;
-        return ResponseEntity.ok(new LoginResponse(user.getName(),accessToken));
+        IO.println(user);
+        LoginResponse r=new LoginResponse(user.getName(),accessToken);
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(r);
     }
 }

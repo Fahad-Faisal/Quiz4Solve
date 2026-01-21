@@ -29,10 +29,10 @@ public class JwtService {
     public String getAccessToken(User user){
         return Jwts.builder()
                 .signWith(getSecretKey())
-                .subject(order.getCustomerName())
-                .claims(Map.of("role","admin"))
+                .subject(user.getName())
+                .claims(Map.of("role",user.getRole()))
                 .issuedAt(new Date(System.currentTimeMillis()))
-                .expiration(new Date(System.currentTimeMillis()+5000))
+                .expiration(new Date(System.currentTimeMillis()+500000))
                 .compact();
     }
 

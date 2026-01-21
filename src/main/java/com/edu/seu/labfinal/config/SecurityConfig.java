@@ -1,6 +1,7 @@
 package com.edu.seu.labfinal.config;
 
 //import com.edu.seu.labfinal.service.JwtAuthenticationFilter;
+import com.edu.seu.labfinal.service.JwtAuthenticationFilter;
 import jakarta.servlet.Filter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -17,11 +18,11 @@ import org.springframework.stereotype.Component;
 @Configuration
 public class SecurityConfig {
 
-//    private final JwtAuthenticationFilter jwtAuthenticationFilter;
-//
-//    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
-//        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
-//    }
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
+        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+    }
 
     @Bean
     public SecurityFilterChain filter(HttpSecurity http){
@@ -38,10 +39,10 @@ public class SecurityConfig {
 
 
             )
-                    .formLogin(Customizer.withDefaults())
-                    .logout(Customizer.withDefaults())
-                    .rememberMe(Customizer.withDefaults())
-//                    .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+//                    .formLogin(Customizer.withDefaults())
+//                    .logout(Customizer.withDefaults())
+//                    .rememberMe(Customizer.withDefaults())
+                    .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
             ;
             return http.build();
         }
